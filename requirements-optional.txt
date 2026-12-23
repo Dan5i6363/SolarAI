@@ -1,0 +1,3 @@
+# Install these dependencies only when using the related features.
+scipy>=1.12,<2
+pyserial>=3.5,<4

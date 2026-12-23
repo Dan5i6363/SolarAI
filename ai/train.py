@@ -29,7 +29,9 @@ def train_and_evaluate(output_dir: str | Path = "models", seed: int = 42, epochs
     metrics={"data_origin":"synthetic PV simulation; not field/hardware validation","seed":seed,"train_samples":len(yt),"test_samples":len(yv),"test_accuracy":float(accuracy_score(yv,pred)),"classification_report":report,"confusion_matrix":matrix}
     out=Path(output_dir); out.mkdir(parents=True,exist_ok=True)
     metadata={"model_type":"PVConditionNet (8→24→5)","version":"1.0.0","features":FEATURES,"class_mapping":dict(enumerate(CLASSES)),"dataset_type":"reproducible synthetic PV simulation","created_utc":datetime.now(timezone.utc).isoformat(),"disclaimer":"Synthetic metrics do not represent field performance."}
-    torch.save({"state_dict":model.state_dict(),"feature_mean":mean,"feature_std":std,"features":FEATURES,"classes":CLASSES,"metrics":metrics,"metadata":metadata},out/"pv_condition_classifier.pt")
+    # Keep the serialized bundle compatible with PyTorch's restricted
+    # weights_only loader; NumPy arrays would require unsafe pickle loading.
+    torch.save({"state_dict":model.state_dict(),"feature_mean":mean.tolist(),"feature_std":std.tolist(),"features":FEATURES,"classes":CLASSES,"metrics":metrics,"metadata":metadata},out/"pv_condition_classifier.pt")
     (out/"training_metrics.json").write_text(json.dumps(metrics,indent=2),encoding="utf-8"); (out/"model_metadata.json").write_text(json.dumps(metadata,indent=2),encoding="utf-8")
     (out/"preprocessor.json").write_text(json.dumps({"features":FEATURES,"mean":mean.tolist(),"std":std.tolist()}),encoding="utf-8")
     figure,axis=plt.subplots(figsize=(7,5)); ConfusionMatrixDisplay(np.array(matrix),display_labels=CLASSES).plot(ax=axis,xticks_rotation=30,colorbar=False); figure.tight_layout(); figure.savefig(out/"confusion_matrix.png",dpi=160); plt.close(figure)

@@ -1,8 +1,8 @@
-numpy
-pandas
-scikit-learn
-torch
-opencv-python-headless
-streamlit
-pytest
-matplotlib
+numpy>=1.26,<3
+pandas>=2.1,<4
+scikit-learn>=1.3,<2
+torch>=2.2,<3
+opencv-python-headless>=4.9,<5
+streamlit>=1.40,<2
+pytest>=8,<10
+matplotlib>=3.8,<4

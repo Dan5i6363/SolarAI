@@ -3,9 +3,23 @@ __pycache__/
 *.pyc
 .vscode/
 .env
+.env.*
+!.env.example
 .pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+*.log
+*.bak
 
 # OpenModelica build directories & generated simulation results
-build/
 omc_test/
 data/*_simulation_res.csv
+
+# Local hardware captures and generated exports
+data/local/
+data/*_actual.png
+data/*_capture.*

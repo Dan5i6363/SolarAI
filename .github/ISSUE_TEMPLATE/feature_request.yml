@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a feature tied to a real engineering or user need.
+title: "feature: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What task is difficult today, and who needs the change?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes and tests.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Hardware, data or service requirements
+      description: Identify any real equipment, dataset, paid service or external API required.
