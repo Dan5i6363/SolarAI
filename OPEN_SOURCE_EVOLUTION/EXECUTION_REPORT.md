@@ -27,25 +27,25 @@
 ## Verification
 
 - `ruff check .`: passed.
-- `pytest -q` with coverage on `ai`, `analytics`, `camera`, `communication`, `hardware`, `simulation`, `integration.py` and `config.py`: **111 passed**, **77% scoped coverage**, on Python 3.12.10 / Windows.
+- `python -m pytest -q` with coverage on `ai`, `analytics`, `camera`, `communication`, `hardware`, `simulation`, `integration.py` and `config.py`: **111 passed**, **77% scoped coverage**, on Python 3.12.10 / Windows.
 - `pip-audit` over required and optional dependency manifests: passed with one specifically ignored, currently unpatched Pillow advisory. Details are in `SECURITY.md` and `TEST_REPORT.md`.
 - A common token/private-key pattern scan returned no matching project files; it is not a comprehensive secrets guarantee.
-- Physical device, field solar data, clean Linux install and GitHub Actions execution were not tested here.
+- After the first GitHub Actions run exposed pytest import failures, the workflow was changed to call `python -m pytest` and configure the repository root on pytest's import path. A second run exposed a Windows-only assumption in a mocked OpenModelica executable; the test now uses the platform's executable name and permissions. Both the `push` and `pull_request` checks passed on Linux for `e4e1950`.
+- Physical device, field solar data and clean Linux installation were not tested locally.
 
 ## Publication status
 
-The GitHub issue draft for OpenModelica MAT import coverage could not be created: the connected GitHub integration returned HTTP 403, `Resource not accessible by integration`. No issue number is claimed.
+The connected GitHub integration returned HTTP 403 on issue creation. The signed-in browser submission succeeded: [Issue #3](https://github.com/Dan5i6363/SolarAI/issues/3) is open with `good first issue` and `help wanted` labels.
 
-The local branch is `codex/oss-readiness`, based on the existing `main` commit. The implementation commits are:
+The branch `codex/oss-readiness` has been pushed, and draft [PR #2](https://github.com/Dan5i6363/SolarAI/pull/2) is open. It is not merged. The latest code commit is `e4e1950` (`Make OpenModelica test executable cross-platform`). Earlier commits include:
 
 - `c9b20ae` — `feat: add telemetry analytics and replay adapters`
 - `08f8720` — `fix: validate classifier inputs and align PV features`
 
-The documentation, dependency, policy and CI changes are being committed separately. Push and draft PR status will be recorded here after publication is attempted. No PR will be merged by this work.
+The documentation, dependency, policy and CI changes are in `3a7604b`; the CI test-import correction is in `f729ef7`. No PR will be merged by this work.
 
 ## Remaining tasks
 
 - Review and merge the readiness PR if maintainers approve it.
-- Open the documented starter issue when issue-write access is available.
 - Confirm externally supplied model/data provenance before a tagged release.
 - Address the coverage gaps and local limitations recorded in `ENGINEERING_AUDIT.md` and `TEST_REPORT.md`.

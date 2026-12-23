@@ -7,7 +7,7 @@
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Unit and integration test suite | `python -m pytest -q --cov=ai --cov=analytics --cov=camera --cov=communication --cov=hardware --cov=simulation --cov=integration --cov=config --cov-report=term-missing` | **111 passed**, 0 failed, in 29.88 seconds. |
+| Unit and integration test suite | `python -m pytest -q --cov=ai --cov=analytics --cov=camera --cov=communication --cov=hardware --cov=simulation --cov=integration --cov=config --cov-report=term-missing` | **111 passed**, 0 failed, in 14.54 seconds. |
 | Scoped line coverage | Same pytest command | **77%**: 1,933 statements, 437 missed. |
 | Lint | `ruff check .` | Passed: all checks passed. |
 | Dependency audit | `python -m pip_audit -r requirements.txt -r requirements-optional.txt --ignore-vuln CVE-2026-137940` | Passed with one explicitly ignored advisory; see below. |
@@ -25,4 +25,4 @@ The suite does not require or claim a physical ESP32, serial device, solar panel
 
 ## CI status
 
-The workflow is configured for pushes to `main` and `codex/**`, pull requests targeting `main`, manual dispatch and a weekly scheduled dependency audit. These results are local. No GitHub Actions run has been observed for the proposed branch yet.
+The workflow is configured for pushes to `main` and `codex/**`, pull requests targeting `main`, manual dispatch and a weekly scheduled dependency audit. The first GitHub Actions run exposed a Linux import-path issue; the next exposed a Windows-only assumption in a mocked OpenModelica executable. The workflow now uses `python -m pytest`, pytest explicitly adds the project root to its import path, and the mock executable is platform-aware. `actions/checkout@v7` and `actions/setup-python@v7` are in use. Both the push and pull-request checks passed on Linux for commit `e4e1950`.

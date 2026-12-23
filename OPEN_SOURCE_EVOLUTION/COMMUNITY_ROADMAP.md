@@ -11,7 +11,7 @@ This plan is a set of review targets. It does not promise adoption, contributors
 - **Acceptance criteria:** A valid fixture and each failure case are covered; no large generated result is committed; `ruff check .` and `pytest -q` pass.
 - **Relevant files:** `simulation/data_sources.py`, `simulation/openmodelica_reader.py`, `tests/test_sources.py`, `requirements-optional.txt`.
 - **Difficulty:** Beginner to intermediate Python/data handling.
-- **GitHub status:** A proposed issue body with `good first issue` and `help wanted` labels was prepared, but the connected GitHub integration returned HTTP 403 (`Resource not accessible by integration`) on issue creation. No public issue exists yet. The repository's baseline labels included both labels.
+- **GitHub status:** [Issue #3](https://github.com/Dan5i6363/SolarAI/issues/3) is open with the `good first issue` and `help wanted` labels. The connected GitHub integration returned HTTP 403, so it was created through the signed-in GitHub UI.
 
 Other real areas include fixtures for documented OpenModelica signal-name variants, tests for hardware adapter reconnect and malformed packets, and platform-specific install troubleshooting. These tasks should be opened only when an owner can review the result and keep the test environment current.
 
@@ -32,7 +32,7 @@ Other real areas include fixtures for documented OpenModelica signal-name varian
 | --- | --- | --- |
 | 1 | Review the readiness PR, fix CI findings, validate a clean installation, finish setup and limitations documentation, and make the first tagged release only if maintainers judge it stable. | Merged changes, green CI, repeatable install, release notes if a release is justified. |
 | 2 | Ask for technical feedback through the project repository and improve the demo or data replay based on reproducible reports. | Issues with reproduction steps and resolved usability defects; no assumed user count. |
-| 3 | Review any external PRs carefully and make the starter issue reviewable once issue creation is available. | External contributions only if real; review quality and response time. |
+| 3 | Review any external PRs carefully and triage the MAT replay starter issue based on concrete fixture and channel feedback. | External contributions only if real; review quality and response time. |
 | 4 | Extend useful telemetry or simulation interoperability based on documented user needs; add regression fixtures before adapters. | Tests and user reports supporting each change. |
 | 5 | Improve reproducibility, platform setup and known-gap tests; update the dependency exception if Pillow publishes a fix. | Repeated environment checks, coverage of named failure paths, audit result. |
 | 6 | Review repository activity, issue reports, contributors, downstream dependency data and real package or release use. Reassess maintainership and eligibility from verifiable data. | Public repository history, registry/dependency metrics if available, and documented gaps. |
