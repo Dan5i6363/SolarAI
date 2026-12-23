@@ -193,6 +193,7 @@ def run_test(irradiance, temperature):
     print(f"Theoretical Pmp: {theoretical_pmp:.2f} W")
     print("--------------------------------------------")
     print(f"Tracked Vmp    : {tracked_voltage:.2f} V")
+    print(f"Tracked Current: {tracked_current:.2f} A")
     print(f"Tracked Power  : {tracked_power:.2f} W")
     print(f"MPPT Efficiency: {efficiency:.2f} %")
     print("============================================")

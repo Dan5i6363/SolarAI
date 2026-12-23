@@ -1,14 +1,12 @@
 """Tests for the OpenModelica CLI automation runner and end-to-end integration."""
 from __future__ import annotations
 
-import io
 from pathlib import Path
 import pytest
 import pandas as pd
 
 from simulation.omc_runner import (
     OpenModelicaUnavailableError,
-    OpenModelicaSimulationError,
     evaluate_simulation_csv,
     find_omc_executable,
     generate_mos_script,
