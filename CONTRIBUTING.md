@@ -10,7 +10,7 @@ Use Python 3.12 and follow the install steps in the README. For linting and cove
 
 1. Open or update an issue when a change affects behavior or adds a substantial feature.
 2. Add or update tests that exercise the behavior, including relevant invalid input or failure cases.
-3. Run `ruff check .` and `pytest -q`.
+3. Run `ruff check .` and `python -m pytest -q`.
 4. Explain tests that require physical hardware or OpenModelica and report them as unrun when those systems are unavailable.
 5. Update docs when commands, supported formats or limitations change.
 

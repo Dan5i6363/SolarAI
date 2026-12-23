@@ -103,7 +103,7 @@ The serial adapter expects newline-delimited JSON or CSV telemetry accepted by `
 ```sh
 python -m pip install -r requirements-dev.txt
 ruff check .
-pytest -q --cov=ai --cov=analytics --cov=camera --cov=communication --cov=hardware --cov=simulation --cov=integration --cov=config --cov-report=term-missing
+python -m pytest -q --cov=ai --cov=analytics --cov=camera --cov=communication --cov=hardware --cov=simulation --cov=integration --cov=config --cov-report=term-missing
 ```
 
 GitHub Actions runs the same lint, test and dependency-audit checks on pushes and pull requests. The suite uses temporary files and mocked serial adapters; it does not require OpenModelica, a camera, a serial device or a cloud account.
