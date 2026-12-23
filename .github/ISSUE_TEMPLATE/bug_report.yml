@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible SolarAI defect.
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Share only data you are allowed to publish. Redact credentials and private telemetry.
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      placeholder: commit SHA or release tag
+    validations:
+      required: true
+  - type: dropdown
+    id: data_source
+    attributes:
+      label: Data source
+      options:
+        - Synthetic demo
+        - OpenModelica CSV
+        - MAT result
+        - Serial adapter
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include a small sanitized example or test case if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and logs
+      description: Python version, OS and relevant error output. Remove personal or secret data.

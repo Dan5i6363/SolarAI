@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use SolarAI, please cite the project repository."
+title: "SolarAI"
+authors:
+  - family-names: "Dan5i6363"
+url: "https://github.com/Dan5i6363/SolarAI"
+license: "MIT"
