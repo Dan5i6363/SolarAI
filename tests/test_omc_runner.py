@@ -1,6 +1,7 @@
 """Tests for the OpenModelica CLI automation runner and end-to-end integration."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import pytest
 import pandas as pd
@@ -128,9 +129,10 @@ def test_run_modelica_simulation_with_custom_build_dir(tmp_path, monkeypatch):
 
     custom_build = tmp_path / "custom_build_dir"
     custom_output = tmp_path / "custom_output"
-    fake_omc = tmp_path / "bin" / "omc.exe"
+    fake_omc = tmp_path / "bin" / ("omc.exe" if os.name == "nt" else "omc")
     fake_omc.parent.mkdir(parents=True)
     fake_omc.write_text("dummy", encoding="utf-8")
+    fake_omc.chmod(0o755)
 
     model_file = tmp_path / "DummyModel.mo"
     model_file.write_text("model DummyModel end DummyModel;", encoding="utf-8")
